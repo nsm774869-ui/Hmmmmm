@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heart Break</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:linear-gradient(135deg,#ff758c,#ff7eb3);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  color:white;
+  text-align:center;
+}
+
+/* Pages */
+.page{
+  display:none;
+  flex-direction:column;
+  align-items:center;
+}
+
+.active{
+  display:flex;
+}
+
+/* Heart container */
+#heartBox{
+  position:relative;
+  width:160px;
+  height:140px;
+  cursor:pointer;
+  margin-top:20px;
+}
+
+/* Left & Right halves */
+.half{
+  position:absolute;
+  font-size:130px;
+  transition:0.4s ease;
+}
+
+.left{
+  left:0;
+  clip-path:inset(0 50% 0 0);
+}
+
+.right{
+  right:0;
+  clip-path:inset(0 0 0 50%);
+}
+
+/* Shake */
+.shake{
+  animation:shake 0.3s;
+}
+
+@keyframes shake{
+  0%{transform:translateX(0);}
+  25%{transform:translateX(-8px);}
+  50%{transform:translateX(8px);}
+  75%{transform:translateX(-6px);}
+  100%{transform:translateX(0);}
+}
+
+/* Button */
+button{
+  margin-top:20px;
+  padding:10px 25px;
+  border:none;
+  border-radius:30px;
+  font-size:18px;
+  font-weight:bold;
+  cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="page active" id="page2">
+  <h1>TAP ON THE HEART ❤️</h1>
+
+  <div id="heartBox">
+    <div class="half left">❤️</div>
+    <div class="half right">❤️</div>
+  </div>
+
+  <button id="nextBtn" style="display:none;">Next</button>
+</div>
+
+<audio id="breakSound">
+  <source src="https://www.soundjay.com/misc/sounds/glass-breaking-01.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let tapCount=0;
+
+const heartBox=document.getElementById("heartBox");
+const left=document.querySelector(".left");
+const right=document.querySelector(".right");
+const breakSound=document.getElementById("breakSound");
+const nextBtn=document.getElementById("nextBtn");
+
+heartBox.addEventListener("click",function(){
+
+  tapCount++;
+
+  heartBox.classList.add("shake");
+  setTimeout(()=>heartBox.classList.remove("shake"),300);
+
+  if(tapCount<5){
+    left.style.transform="translateX(-"+(tapCount*5)+"px)";
+    right.style.transform="translateX("+(tapCount*5)+"px)";
+  }
+
+  if(tapCount===5){
+    left.style.transform="translateX(-60px) rotate(-20deg)";
+    right.style.transform="translateX(60px) rotate(20deg)";
+    breakSound.play();
+    nextBtn.style.display="block";
+  }
+
+});
+</script>
+
+</body>
+  </html>
